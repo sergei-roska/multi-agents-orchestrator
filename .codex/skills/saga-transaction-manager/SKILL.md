@@ -94,7 +94,7 @@ The saga-transaction-manager enforces:
       "minItems": 1
     },
     "max_compensation_retries": { "type": "integer", "minimum": 1, "default": 3 },
-    "journal_path": { "type": "string", "default": ".agents/storage/saga/journal.jsonl" }
+    "journal_path": { "type": "string", "default": ".codex/storage/saga/journal.jsonl" }
   },
   "additionalProperties": false
 }

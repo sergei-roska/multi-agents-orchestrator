@@ -19,7 +19,7 @@ Autonomous agents performing complex, exploratory refactoring, architectural upg
 ### 1.2. Scope and Behavioral Boundaries
 The `copy-on-write` pattern implements lightweight virtualized filesystem layering:
 - **Baseline Layer**: The host workspace is mounted strictly **read-only**. Zero writes, file creations, or deletions may touch the baseline directly.
-- **Shadow Layer**: A dedicated, isolated directory structure created per experimental session (default: `.agents/staging/cow/<session_id>/`).
+- **Shadow Layer**: A dedicated, isolated directory structure created per experimental session (default: `.codex/staging/cow/<session_id>/`).
 - **Lazy Duplication (Copy-on-Write)**: A baseline file is duplicated into the shadow layer only at the exact moment an agent attempts to write to or modify it. Read operations transparently query the shadow copy if modified, or pass through directly to the baseline if untouched.
 - **Hypothesis Validation Gating**: Changes remain isolated until a deterministic validation suite passes. If tests fail, the shadow layer is obliterated in an atomic step with zero residual impact on baseline.
 
@@ -62,7 +62,7 @@ The `copy-on-write` pattern implements lightweight virtualized filesystem layeri
   "properties": {
     "session_id": { "type": "string", "pattern": "^cow-[a-zA-Z0-9_-]+$" },
     "baseline_dir": { "type": "string" },
-    "shadow_root_dir": { "type": "string", "default": ".agents/staging/cow/" },
+    "shadow_root_dir": { "type": "string", "default": ".codex/staging/cow/" },
     "hypothesis_criteria": {
       "type": "object",
       "required": ["test_command", "max_allowed_regressions"],
@@ -193,7 +193,7 @@ v                    v                  v
 ### Step 1: Session Virtualization Setup
 1. Validate `baseline_dir` exists and compute initial baseline state manifest.
 2. Mint unique `session_id` (format: `cow-<timestamp>-<hash>`).
-3. Create shadow directory `.agents/staging/cow/<session_id>/`.
+3. Create shadow directory `.codex/staging/cow/<session_id>/`.
 4. Initialize in-memory lookup table `ShadowRegistry = {}`.
 5. Transition state to `ACTIVE_SANDBOX`.
 6. Emit log marker: `=== COW SESSION INITIALIZED: [session_id] Baseline: [baseline_dir] ===`.
@@ -202,7 +202,7 @@ v                    v                  v
 - **On Read Request (`read_file(path)`):**
   1. Determine relative path: `rel_path = normalize(path)`.
   2. IF `rel_path` in `ShadowRegistry`:
-     - Read and return `.agents/staging/cow/<session_id>/<rel_path>`.
+     - Read and return `.codex/staging/cow/<session_id>/<rel_path>`.
      - Emit log marker: `[COW_READ] Path: [rel_path] ResolvedLayer: SHADOW`.
   3. ELSE:
      - Read and return `<baseline_dir>/<rel_path>`.
@@ -216,13 +216,13 @@ v                    v                  v
      - Transition state to `COPY_ON_WRITE`.
      - Read original file from `<baseline_dir>/<rel_path>`.
      - Record `baseline_sha256 = sha256(original_content)`.
-     - Ensure parent directory exists in `.agents/staging/cow/<session_id>/<dir>`.
-     - Write initial duplicate to `.agents/staging/cow/<session_id>/<rel_path>`.
+     - Ensure parent directory exists in `.codex/staging/cow/<session_id>/<dir>`.
+     - Write initial duplicate to `.codex/staging/cow/<session_id>/<rel_path>`.
      - Register in `ShadowRegistry`:
        `ShadowRegistry[rel_path] = {baseline_sha256, copied_at: now(), mutation_count: 0}`.
      - Emit log marker: `[COW_DUPLICATION] File: [rel_path] BaselineChecksum: [baseline_sha256]`.
      - Transition state to `ACTIVE_SANDBOX`.
-  4. Write `new_content` to `.agents/staging/cow/<session_id>/<rel_path>`.
+  4. Write `new_content` to `.codex/staging/cow/<session_id>/<rel_path>`.
   5. Increment `ShadowRegistry[rel_path].mutation_count += 1`.
   6. Update `ShadowRegistry[rel_path].shadow_sha256 = sha256(new_content)`.
   7. Emit log marker: `[COW_MUTATION] File: [rel_path] MutationIndex: [ShadowRegistry[rel_path].mutation_count]`.
@@ -244,15 +244,15 @@ v                    v                  v
 
 ### Step 4A: Atomic Merge Sequence
 1. For each `rel_path` in `ShadowRegistry`:
-   - Copy `.agents/staging/cow/<session_id>/<rel_path>` to `<baseline_dir>/<rel_path>`.
+   - Copy `.codex/staging/cow/<session_id>/<rel_path>` to `<baseline_dir>/<rel_path>`.
    - Verify post-write checksum:
      `ASSERT(sha256(<baseline_dir>/<rel_path>) == ShadowRegistry[rel_path].shadow_sha256)`.
-2. Recursively delete `.agents/staging/cow/<session_id>/`.
+2. Recursively delete `.codex/staging/cow/<session_id>/`.
 3. Transition state to `COMPLETED`.
 4. Emit log marker: `=== COW SESSION MERGED: [session_id] ===`.
 
 ### Step 4B: Atomic Discard Sequence
-1. Recursively delete `.agents/staging/cow/<session_id>/`.
+1. Recursively delete `.codex/staging/cow/<session_id>/`.
 2. Verify all files in `baseline_dir` remain 100 percent identical to baseline checksums.
 3. Transition state to `ABORTED`.
 4. Emit log marker: `=== COW SESSION DISCARDED: [session_id] ===`.
@@ -286,7 +286,7 @@ v                    v                  v
    Telemetry: `[COW_READ] Path: auth_provider.py ResolvedLayer: BASELINE`
    Telemetry: `[COW_READ] Path: config.py ResolvedLayer: BASELINE`
 3. Agent writes updated `auth_provider.py`:
-   - `auth_provider.py` duplicated to `.agents/staging/cow/cow-2026-001/auth_provider.py`.
+   - `auth_provider.py` duplicated to `.codex/staging/cow/cow-2026-001/auth_provider.py`.
    - Telemetry: `[COW_DUPLICATION] File: auth_provider.py BaselineChecksum: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
    - Changes written to shadow copy. Mutation index 1 recorded.
    - Telemetry: `[COW_MUTATION] File: auth_provider.py MutationIndex: 1`
@@ -309,7 +309,7 @@ v                    v                  v
 4. Tests fail with assertion error (regression detected).
    Telemetry: `[HYPOTHESIS_VERIFIED] Session: cow-2026-002 Verdict: FAIL`
 5. State transitions to `DISCARDING`.
-6. Shadow folder `.agents/staging/cow/cow-2026-002/` deleted.
+6. Shadow folder `.codex/staging/cow/cow-2026-002/` deleted.
 7. Baseline `engine.py` retains original unmodified checksum. Zero residual files remain.
 8. Telemetry: `=== COW SESSION DISCARDED: cow-2026-002 ===`
 

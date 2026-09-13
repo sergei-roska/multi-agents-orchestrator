@@ -6,7 +6,7 @@
       "description": "Normal operation execution when primary queue item succeeds on initial attempt without DLQ routing.",
       "input": "Process message msg-order-101 on queue orders with max_retries 3.",
       "expected_output_patterns": [
-        "=== DLQ INITIALIZED: Queue: orders Storage: .agents/storage/dlq/",
+        "=== DLQ INITIALIZED: Queue: orders Storage: .codex/storage/dlq/",
         "[TASK_DEQUEUED] MsgId: msg-order-101 Queue: orders",
         "[TASK_COMMITTED] MsgId: msg-order-101 DurationMs:",
         "COMMITTED"

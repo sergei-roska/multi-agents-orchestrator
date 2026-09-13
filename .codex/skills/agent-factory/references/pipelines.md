@@ -44,7 +44,7 @@ The source states the universal pattern applies to "every robust analytical or s
 | Category | Command | Syntax | Description |
 | --- | --- | --- | --- |
 | Factory | init | `/factory init <target_dir> [--profile <core\|full>]` | Scaffolds external projects with tailored agent suites. |
-| Factory | create | `/factory create <name> --source <path> [--target-dir <path>]` | Full 6-stage synthesis from raw materials to `.agents/agents/<name>/`. |
+| Factory | create | `/factory create <name> --source <path> [--target-dir <path>]` | Full 6-stage synthesis from raw materials to `.codex/agents/<name>.toml`. |
 | Factory | skill | `/factory skill <name> --target <agent> --source <path> [--target-dir <path>]` | Extracts and attaches a deterministic skill to an existing agent. |
 | Factory | prompt | `/factory prompt <name> --reqs <path> [--output <path>]` | Synthesizes zero-drift production prompts from ambiguous or complex requirements. |
 | Factory | review | `/factory review <target_path> [--mode fidelity\|executability\|all] [--fix]` | Runs targeted verification or in-place refactoring on external agents, skills, or prompts. |

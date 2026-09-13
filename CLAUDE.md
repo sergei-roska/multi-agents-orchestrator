@@ -21,3 +21,22 @@ This file is the Claude Code auto-loaded equivalent of `.agents/rules/operationa
 4. **Language & Encoding Isolation**:
    - Strictly 7-bit ASCII English in all repository and project files (code, comments, docs, commit messages, schemas).
    - Absolutely no Cyrillic text or book typography (no em-dashes, en-dashes, typographic curly quotes, or ellipsis glyphs) in repository files.
+
+5. **Mandatory Serial Item Processing for Arrays & Traversal**:
+   - Whenever this session handles a collection or array of tasks, files, directories, components, or specifications, it MUST execute strictly via the `serial-item-processor` skill pattern (`.claude/skills/serial-item-processor/SKILL.md`).
+   - Iterative component or folder traversals must process exactly one item completely (with explicit `*Context purged.*`) before ingesting the next.
+   - Batching items or lookahead into subsequent items is strictly prohibited.
+
+6. **Universal Task Delegation & Gateway Mandate**:
+   - The root default agent (this session) acts strictly as an Orchestrator Gateway and is prohibited from manually executing code writing or prompt/skill synthesis.
+   - All meta-engineering tasks (agents, skills, PRD/TZ, audits) under this pack MUST be routed to `factory-conductor` (`.claude/agents/factory-conductor.md`, invoked via the Agent tool), following the full 6-stage lifecycle from Section 2 and passing Stage 5 Adversarial Audit before persistence.
+   - All software delivery tasks (application code, tests, migrations, reviews) MUST be routed to the Operational Delivery Team (`project-manager`, `architect`, `developer`, `reviewer`, `qa`, `security`, `performance`, `devops`, `tech-writer`) once those roles exist under `.claude/agents/`; do not perform their work directly in the meantime.
+   - Human-in-the-loop escalation codes (`ESC-901` through `ESC-907`, defined per-role once the Operational Delivery Team exists under `.claude/agents/`) are presented to the operator as structured options; this session routes approved resolutions back to the initiating subagent rather than resolving them unilaterally.
+
+7. **Strategy Calibration (process strictness must match task complexity)**:
+   - A detailed framework (the agent-factory 6-stage DAG, the Workflow tool, real subagent dispatch) is a capability, not proof that every task requires its full ceremony. Mechanical migration of existing artifacts is different from synthesis, design, or adversarial validation of genuinely new behavior.
+   - Before selecting a process, classify the task by real scope, error cost, artifact complexity, and reference provenance. Inspect how any reference artifact was produced: a reference created in one prompt (e.g. an existing `.agents`/`.codex` file) is evidence that faithful copy-and-adapt may be sufficient, not proof a full synthesis pipeline is required.
+   - For mechanical migrations (copying/adapting existing agents, skills, or docs from `.agents`/`.codex` into `.claude`), use the simplest correct process: read the source, adapt paths/tool names/format for this pack, write the result, and run focused validation (e.g. an ASCII/reference sweep). Do not dispatch per-item multi-stage generation, retries, model escalation, or a Workflow-orchestrated subagent gauntlet unless the task requires genuinely new synthesis, adversarial audit of unverified content, or the user explicitly asks for that level of process.
+   - If a quality gate or pipeline step reports the target as incomplete because artifacts have not been created yet, treat that as a possible workflow mismatch first: re-evaluate whether the chosen process fits the task before adding retries, escalation, or more machinery.
+   - Preserve real safety and correctness checks that apply to the target (never write to `.agents`/`.codex`, strict ASCII, valid frontmatter), but do not use a synthesis/audit pipeline to validate whether a copy operation is allowed.
+   - Prefer direct evidence from the reference material and the requested outcome over abstract procedural complexity.

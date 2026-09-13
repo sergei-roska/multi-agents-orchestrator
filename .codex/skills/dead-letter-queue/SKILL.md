@@ -60,7 +60,7 @@ The `dead-letter-queue` pattern introduces a resilient quarantine isolation arch
   "required": ["queue_name", "dlq_storage_path", "max_retries", "base_backoff_ms"],
   "properties": {
     "queue_name": { "type": "string" },
-    "dlq_storage_path": { "type": "string", "default": ".agents/storage/dlq/" },
+    "dlq_storage_path": { "type": "string", "default": ".codex/storage/dlq/" },
     "max_retries": { "type": "integer", "minimum": 0, "default": 3 },
     "base_backoff_ms": { "type": "integer", "minimum": 100, "default": 1000 },
     "max_backoff_ms": { "type": "integer", "minimum": 1000, "default": 30000 },
@@ -238,13 +238,13 @@ The `dead-letter-queue` pattern introduces a resilient quarantine isolation arch
    - `quarantined_at_utc`: current ISO-8601 UTC timestamp
    - `original_payload`: complete unmutated `msg.payload`
    - `status`: `QUARANTINED`
-3. Persist envelope to `.agents/storage/dlq/<queue_name>/<dlq_id>.json`.
+3. Persist envelope to `.codex/storage/dlq/<queue_name>/<dlq_id>.json`.
 4. Acknowledge and remove failing message from primary queue.
 5. Emit log marker: `=== TASK QUARANTINED TO DLQ: [dlq_id] MsgId: [msg.id] Code: [last_error_code] ===`.
 6. Primary consumer immediately continues to next item.
 
 ### Step 6: Triage & Re-Drive Protocol (Optional / Operator Driven)
-1. List all envelopes in `.agents/storage/dlq/<queue_name>/` with status `QUARANTINED`.
+1. List all envelopes in `.codex/storage/dlq/<queue_name>/` with status `QUARANTINED`.
 2. Upon operator command `REDRIVE`:
    - Load `DlqEnvelope` by `dlq_id`.
    - Re-enqueue `original_payload` into primary queue.
@@ -285,7 +285,7 @@ The `dead-letter-queue` pattern introduces a resilient quarantine isolation arch
 3. Exception raised: `SchemaValidationError("Unknown command UNKNOWN_OP")`.
 4. Classification detects `FATAL_SCHEMA_VIOLATION`. Retry loop is bypassed.
 5. `DlqEnvelope` generated with `dlq_id: 11111111-2222-3333-4444-555555555555`, storing payload and stack trace.
-6. Persisted to `.agents/storage/dlq/tasks/11111111-2222-3333-4444-555555555555.json`.
+6. Persisted to `.codex/storage/dlq/tasks/11111111-2222-3333-4444-555555555555.json`.
 7. Message `T-101` removed from primary queue.
 8. Telemetry emitted: `=== TASK QUARANTINED TO DLQ: 11111111-2222-3333-4444-555555555555 MsgId: T-101 Code: FATAL_SCHEMA_VIOLATION ===`.
 9. Next message in primary queue (`T-102`) processes immediately without delay.
@@ -296,7 +296,7 @@ The `dead-letter-queue` pattern introduces a resilient quarantine isolation arch
 3. Attempt 2 fails -> Backoff 2000ms -> Re-enqueued.
 4. Attempt 3 fails -> Max retries (3) reached.
 5. Classification routes to `PACKAGING_DLQ` with `last_error_code: MAX_RETRIES_EXCEEDED`.
-6. Quarantined to `.agents/storage/dlq/tasks/22222222-3333-4444-5555-666666666666.json`.
+6. Quarantined to `.codex/storage/dlq/tasks/22222222-3333-4444-5555-666666666666.json`.
 7. Next day, external API comes back online. Operator issues `REDRIVE 22222222-3333-4444-5555-666666666666`.
 8. Envelope marked `status: REDISPATCHED`; payload enqueued into primary queue.
 9. Message processes successfully on redrive and commits.
@@ -319,7 +319,7 @@ The `dead-letter-queue` pattern introduces a resilient quarantine isolation arch
 1. Quarantined envelope `33333333-4444-5555-6666-777777777777` has been reviewed by operator.
 2. Root cause determined to be malicious attack payload that should never be replayed.
 3. Operator triggers `PURGE 33333333-4444-5555-6666-777777777777`.
-4. File unlinked from `.agents/storage/dlq/tasks/33333333-4444-5555-6666-777777777777.json`.
+4. File unlinked from `.codex/storage/dlq/tasks/33333333-4444-5555-6666-777777777777.json`.
 5. Audit telemetry emitted: `[DLQ_PURGED] DlqId: 33333333-4444-5555-6666-777777777777`.
 
 ---
@@ -329,6 +329,6 @@ The `dead-letter-queue` pattern introduces a resilient quarantine isolation arch
 - [ ] Every non-retryable fatal error or exhausted retry sequence results in a verified DlqEnvelope.
 - [ ] No failing message blocks downstream processing in the primary pipeline (NON_BLOCKING_PRIMARY_PIPELINE).
 - [ ] Any missing envelope field (payload, error message, stack trace, attempt counter) raises INCOMPLETE_DLQ_ENVELOPE.
-- [ ] DLQ storage uses isolated durable storage path at .agents/storage/dlq/<queue_name>/<dlq_id>.json.
+- [ ] DLQ storage uses isolated durable storage path at .codex/storage/dlq/<queue_name>/<dlq_id>.json.
 - [ ] Supervisory triage actions (REDRIVE, PURGE, INSPECT_NOTE, MUTATE_AND_REDRIVE) execute deterministically.
 - [ ] All documentation, logs, and schemas are strictly 7-bit ASCII English.

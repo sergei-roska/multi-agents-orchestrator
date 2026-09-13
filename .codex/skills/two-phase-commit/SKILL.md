@@ -42,7 +42,7 @@ Every 2PC transaction is governed by strictly typed schemas.
 
 ### 4.1. Transaction Configuration (`TransactionConfig`)
 - `timeout_ms` (integer, default: 30000): Global transaction timeout in milliseconds.
-- `staging_dir` (string, default: ".agents/staging/2pc/"): Filesystem path for shadow staging buffers.
+- `staging_dir` (string, default: ".codex/staging/2pc/"): Filesystem path for shadow staging buffers.
 - `require_unanimous` (boolean, constant: true): Enforces 100% commit consensus requirement.
 - `atomic_flush_strategy` (string enum: `shadow_atomic_rename`, `direct_fsync_write`): Strategy used during Phase 2 flush.
 
@@ -164,7 +164,7 @@ ConsensusVerdict =
 6. Emit log marker: `=== 2PC TRANSACTION INITIALIZED: [txn_id] ===`.
 
 ### Step 2: Shadow Staging Isolation
-1. Create isolated shadow staging directory `.agents/staging/2pc/<txn_id>/`.
+1. Create isolated shadow staging directory `.codex/staging/2pc/<txn_id>/`.
 2. Write proposed file mutations into shadow directory, preserving relative path topology.
 3. Assert target production workspace files remain unmodified:
    `ASSERT(current_checksum(target_file) == baseline_checksum)`
@@ -209,14 +209,14 @@ ConsensusVerdict =
    - Emit log: `[ATOMIC_WRITE_FAILED] Disk mutation failed on [file_path]`
    - Revert modified files to recorded baseline backups.
    - Transition state to `ABORTING`. Proceed to Step 5B.
-3. Purge shadow staging directory `.agents/staging/2pc/<txn_id>/`.
+3. Purge shadow staging directory `.codex/staging/2pc/<txn_id>/`.
 4. Transition state to `COMMITTED`.
 5. Emit `CommitReceipt` with mutated file list and checksums.
 6. Emit log marker: `=== 2PC TRANSACTION COMMITTED: [txn_id] ===`.
 7. Return success result to caller.
 
 ### Step 5B: Phase 2B (Transaction Abort & Buffer Purge)
-1. Recursively delete shadow staging directory `.agents/staging/2pc/<txn_id>/`.
+1. Recursively delete shadow staging directory `.codex/staging/2pc/<txn_id>/`.
 2. Verify all target workspace production files match original baseline checksums.
    `ASSERT(current_checksum(target_file) == baseline_checksum)`
 3. Transition state to `ABORTED`.
@@ -256,7 +256,7 @@ Every 2PC transaction emits deterministic log markers:
 - Registered validators: `ast-syntax-check`, `flake8-linter`, `unit-tests`.
 - Execution:
   1. Transaction `TXN-2026-101` registered; baseline checksums recorded.
-  2. Staged in `.agents/staging/2pc/TXN-2026-101/`. Target files pristine.
+  2. Staged in `.codex/staging/2pc/TXN-2026-101/`. Target files pristine.
   3. Phase 1 dispatch: All 3 validators invoked concurrently against shadow files.
   4. Votes collected:
      - `ast-syntax-check`: VOTE_COMMIT (32ms)
@@ -277,7 +277,7 @@ Every 2PC transaction emits deterministic log markers:
      - `security-scanner`: VOTE_ABORT (210ms, "Insecure direct object reference detected")
      - `integration-tests`: VOTE_COMMIT (1200ms)
   4. Consensus: 2 VOTE_COMMIT, 1 VOTE_ABORT. Unanimity failed.
-  5. Phase 2 abort: Shadow buffer `.agents/staging/2pc/TXN-2026-102/` recursively purged.
+  5. Phase 2 abort: Shadow buffer `.codex/staging/2pc/TXN-2026-102/` recursively purged.
   6. Workspace baseline verified 100% pristine. Zero dirty writes on disk.
   7. Marker emitted: `=== 2PC TRANSACTION ABORTED: TXN-2026-102 ===`.
   8. DefectReport emitted with `violation_code: "COMMIT_CONSENSUS_FAILED"`.

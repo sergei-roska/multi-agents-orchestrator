@@ -70,7 +70,7 @@ All payloads must strictly validate against the following schemas.
     },
     "current_term": { "type": "integer", "minimum": 1, "default": 1 },
     "voting_timeout_ms": { "type": "integer", "minimum": 1000, "default": 15000 },
-    "decision_log_path": { "type": "string", "default": ".agents/storage/consensus/decisions.jsonl" }
+    "decision_log_path": { "type": "string", "default": ".codex/storage/consensus/decisions.jsonl" }
   },
   "additionalProperties": false
 }

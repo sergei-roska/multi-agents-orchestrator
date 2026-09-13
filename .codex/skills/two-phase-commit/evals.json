@@ -61,7 +61,7 @@
       "input": "Execute Phase 1 prepare for transaction TXN-2026-004 and verify target files on disk match baseline checksums before any commit.",
       "expected_output_patterns": [
         "=== 2PC TRANSACTION INITIALIZED: TXN-2026-004 ===",
-        "[STAGING_VERIFIED] ShadowBuffer: .agents/staging/2pc/TXN-2026-004/ BaselineVerified: TRUE",
+        "[STAGING_VERIFIED] ShadowBuffer: .codex/staging/2pc/TXN-2026-004/ BaselineVerified: TRUE",
         "ASSERT(current_checksum(target_file) == baseline_checksum)"
       ],
       "prohibited_output_patterns": [

@@ -103,7 +103,7 @@ Command: `/factory skill extractor --target pricing-engine --source sources/meth
   "caller_role": "factory-conductor",
   "target_role": "workflow-designer",
   "action_mode": "SYNTHESIZE_SKILL",
-  "target_dir": "/home/projects/acme-app/.agents/agents/pricing-engine"
+  "target_dir": "/home/projects/acme-app/.codex/agents/pricing-engine"
 }
 ```
 
@@ -117,7 +117,7 @@ The `--target pricing-engine` CLI flag names the existing agent receiving the ne
 
 ### Example 3: `/factory review --mode executability`, Stage 5 (Adversarial Audit / DoD, archetype:critic)
 
-Command: `/factory review /home/projects/acme-app/.agents/agents/legacy-billing-agent.md --mode executability`
+Command: `/factory review /home/projects/acme-app/.codex/agents/legacy-billing-agent.toml --mode executability`
 
 ```json
 {
@@ -126,7 +126,7 @@ Command: `/factory review /home/projects/acme-app/.agents/agents/legacy-billing-
   "caller_role": "factory-conductor",
   "target_role": "executability-critic",
   "action_mode": "AUDIT_EXECUTABILITY",
-  "target_dir": "/home/projects/acme-app/.agents/agents/legacy-billing-agent.md"
+  "target_dir": "/home/projects/acme-app/.codex/agents/legacy-billing-agent.toml"
 }
 ```
 

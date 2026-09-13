@@ -145,7 +145,7 @@
       "eval_type": "edge_case",
       "input": {
         "command": "review",
-        "target_path": "/home/projects/acme-app/.agents/agents/legacy-billing-agent.md",
+        "target_path": "/home/projects/acme-app/.codex/agents/legacy-billing-agent.toml",
         "mode": "all"
       },
       "expected_output": {
@@ -165,7 +165,7 @@
       "eval_type": "happy_path",
       "input": {
         "command": "review",
-        "target_path": "/home/projects/acme-app/.agents/agents/legacy-billing-agent.md",
+        "target_path": "/home/projects/acme-app/.codex/agents/legacy-billing-agent.toml",
         "mode": "executability",
         "model": "pro"
       },
