@@ -19,7 +19,7 @@
         "[FORWARD_STEP_FAILED]",
         "[COMPENSATION_START]",
         "=== SAGA ABORTED & RESTORED:",
-        ""violation_code":"
+        "\"violation_code\":"
       ]
     },
     {
@@ -64,7 +64,7 @@
       "description": "Pre-flight validation rejects saga definition where a mutating forward step lacks a declared compensating action.",
       "input": "Submit saga definition saga-invalid-004 where step 2 has no compensating action declared.",
       "expected_output_patterns": [
-        ""violation_code": "MISSING_COMPENSATING_ACTION"",
+        "\"violation_code\": \"MISSING_COMPENSATING_ACTION\"",
         "Step 2 missing paired compensating_action"
       ],
       "prohibited_output_patterns": [

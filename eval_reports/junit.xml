@@ -1,0 +1,899 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites time="0.069" tests="410" failures="0">
+  <testsuite name="actor-model-evals" tests="14" failures="0" time="0.003">
+    <testcase classname="actor-model-evals" name="happy_path_task_dispatch_and_execution" time="0.000">
+    </testcase>
+    <testcase classname="actor-model-evals" name="shared_state_violation_rejection" time="0.000">
+    </testcase>
+    <testcase classname="actor-model-evals" name="malformed_message_payload_quarantine" time="0.000">
+    </testcase>
+    <testcase classname="actor-model-evals" name="message_ttl_expiration_drop" time="0.000">
+    </testcase>
+    <testcase classname="actor-model-evals" name="mailbox_overflow_backpressure_rejection" time="0.000">
+    </testcase>
+    <testcase classname="actor-model-evals" name="poison_pill_runtime_fault_isolation" time="0.000">
+    </testcase>
+    <testcase classname="actor-model-evals" name="unknown_message_type_quarantine" time="0.000">
+    </testcase>
+    <testcase classname="actor-model-evals" name="happy_path_task_dispatch_and_execution" time="0.001">
+    </testcase>
+    <testcase classname="actor-model-evals" name="shared_state_violation_rejection" time="0.000">
+    </testcase>
+    <testcase classname="actor-model-evals" name="malformed_message_payload_quarantine" time="0.000">
+    </testcase>
+    <testcase classname="actor-model-evals" name="message_ttl_expiration_drop" time="0.000">
+    </testcase>
+    <testcase classname="actor-model-evals" name="mailbox_overflow_backpressure_rejection" time="0.000">
+    </testcase>
+    <testcase classname="actor-model-evals" name="poison_pill_runtime_fault_isolation" time="0.000">
+    </testcase>
+    <testcase classname="actor-model-evals" name="unknown_message_type_quarantine" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="agent-factory" tests="28" failures="0" time="0.001">
+    <testcase classname="agent-factory" name="EVAL-AF-001" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-002" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-003" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-004" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-005" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-006" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-007" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-008" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-009" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-001" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-002" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-003" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-004" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-005" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-006" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-007" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-008" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-009" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-010" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-001" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-002" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-003" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-004" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-005" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-006" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-007" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-008" time="0.000">
+    </testcase>
+    <testcase classname="agent-factory" name="EVAL-AF-009" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="circuit-breaker-evals" tests="16" failures="0" time="0.003">
+    <testcase classname="circuit-breaker-evals" name="happy_path_closed_state_success" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker-evals" name="consecutive_failures_trips_to_open" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker-evals" name="open_state_diverts_to_fallback" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker-evals" name="cooldown_half_open_canary_recovery" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker-evals" name="cooldown_half_open_canary_failure" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker-evals" name="concurrent_probe_rejection_in_half_open" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker-evals" name="call_timeout_exceeded" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker-evals" name="invalid_configuration_halt" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker-evals" name="happy_path_closed_state_success" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker-evals" name="consecutive_failures_trips_to_open" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker-evals" name="open_state_diverts_to_fallback" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker-evals" name="cooldown_half_open_canary_recovery" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker-evals" name="cooldown_half_open_canary_failure" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker-evals" name="concurrent_probe_rejection_in_half_open" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker-evals" name="call_timeout_exceeded" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker-evals" name="invalid_configuration_halt" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="copy-on-write-evals" tests="12" failures="0" time="0.003">
+    <testcase classname="copy-on-write-evals" name="pure_read_passthrough_zero_shadow_duplication" time="0.000">
+    </testcase>
+    <testcase classname="copy-on-write-evals" name="lazy_copy_on_first_write_mutation" time="0.000">
+    </testcase>
+    <testcase classname="copy-on-write-evals" name="repeated_mutations_to_existing_shadow_file" time="0.000">
+    </testcase>
+    <testcase classname="copy-on-write-evals" name="hypothesis_validation_pass_atomic_merge" time="0.000">
+    </testcase>
+    <testcase classname="copy-on-write-evals" name="hypothesis_validation_fail_clean_discard" time="0.000">
+    </testcase>
+    <testcase classname="copy-on-write-evals" name="baseline_mutation_breach_blocked" time="0.000">
+    </testcase>
+    <testcase classname="copy-on-write-evals" name="pure_read_passthrough_zero_shadow_duplication" time="0.000">
+    </testcase>
+    <testcase classname="copy-on-write-evals" name="lazy_copy_on_first_write_mutation" time="0.000">
+    </testcase>
+    <testcase classname="copy-on-write-evals" name="repeated_mutations_to_existing_shadow_file" time="0.000">
+    </testcase>
+    <testcase classname="copy-on-write-evals" name="hypothesis_validation_pass_atomic_merge" time="0.000">
+    </testcase>
+    <testcase classname="copy-on-write-evals" name="hypothesis_validation_fail_clean_discard" time="0.000">
+    </testcase>
+    <testcase classname="copy-on-write-evals" name="baseline_mutation_breach_blocked" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="dead-letter-queue-evals" tests="12" failures="0" time="0.002">
+    <testcase classname="dead-letter-queue-evals" name="happy_path_primary_queue_success" time="0.000">
+    </testcase>
+    <testcase classname="dead-letter-queue-evals" name="retry_exhaustion_quarantine" time="0.000">
+    </testcase>
+    <testcase classname="dead-letter-queue-evals" name="fatal_schema_violation_fast_track" time="0.000">
+    </testcase>
+    <testcase classname="dead-letter-queue-evals" name="incomplete_dlq_envelope_defect" time="0.000">
+    </testcase>
+    <testcase classname="dead-letter-queue-evals" name="supervisory_triage_redrive" time="0.000">
+    </testcase>
+    <testcase classname="dead-letter-queue-evals" name="supervisory_triage_purge" time="0.000">
+    </testcase>
+    <testcase classname="dead-letter-queue-evals" name="happy_path_primary_queue_success" time="0.000">
+    </testcase>
+    <testcase classname="dead-letter-queue-evals" name="retry_exhaustion_quarantine" time="0.000">
+    </testcase>
+    <testcase classname="dead-letter-queue-evals" name="fatal_schema_violation_fast_track" time="0.000">
+    </testcase>
+    <testcase classname="dead-letter-queue-evals" name="incomplete_dlq_envelope_defect" time="0.000">
+    </testcase>
+    <testcase classname="dead-letter-queue-evals" name="supervisory_triage_redrive" time="0.000">
+    </testcase>
+    <testcase classname="dead-letter-queue-evals" name="supervisory_triage_purge" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="design-by-contract-evals" tests="12" failures="0" time="0.004">
+    <testcase classname="design-by-contract-evals" name="happy_path_full_contract_fulfillment" time="0.000">
+    </testcase>
+    <testcase classname="design-by-contract-evals" name="precondition_failure_fail_fast" time="0.000">
+    </testcase>
+    <testcase classname="design-by-contract-evals" name="operation_execution_error" time="0.000">
+    </testcase>
+    <testcase classname="design-by-contract-evals" name="postcondition_failure_rollback" time="0.000">
+    </testcase>
+    <testcase classname="design-by-contract-evals" name="invariant_violation_quarantine" time="0.000">
+    </testcase>
+    <testcase classname="design-by-contract-evals" name="uncontracted_operation_detection" time="0.000">
+    </testcase>
+    <testcase classname="design-by-contract-evals" name="happy_path_full_contract_fulfillment" time="0.000">
+    </testcase>
+    <testcase classname="design-by-contract-evals" name="precondition_failure_fail_fast" time="0.000">
+    </testcase>
+    <testcase classname="design-by-contract-evals" name="operation_execution_error" time="0.000">
+    </testcase>
+    <testcase classname="design-by-contract-evals" name="postcondition_failure_rollback" time="0.000">
+    </testcase>
+    <testcase classname="design-by-contract-evals" name="invariant_violation_quarantine" time="0.001">
+    </testcase>
+    <testcase classname="design-by-contract-evals" name="uncontracted_operation_detection" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="divide-and-conquer-evals" tests="14" failures="0" time="0.003">
+    <testcase classname="divide-and-conquer-evals" name="happy_path_hierarchical_decomposition" time="0.000">
+    </testcase>
+    <testcase classname="divide-and-conquer-evals" name="atomic_base_case_immediate_resolution" time="0.000">
+    </testcase>
+    <testcase classname="divide-and-conquer-evals" name="max_depth_exceeded_forced_conquer_or_halt" time="0.000">
+    </testcase>
+    <testcase classname="divide-and-conquer-evals" name="partition_overlap_detected_defect" time="0.000">
+    </testcase>
+    <testcase classname="divide-and-conquer-evals" name="base_case_execution_failure_defect" time="0.000">
+    </testcase>
+    <testcase classname="divide-and-conquer-evals" name="merge_conflict_unresolved_defect" time="0.000">
+    </testcase>
+    <testcase classname="divide-and-conquer-evals" name="composite_validation_failed_defect" time="0.000">
+    </testcase>
+    <testcase classname="divide-and-conquer-evals" name="happy_path_hierarchical_decomposition" time="0.000">
+    </testcase>
+    <testcase classname="divide-and-conquer-evals" name="atomic_base_case_immediate_resolution" time="0.000">
+    </testcase>
+    <testcase classname="divide-and-conquer-evals" name="max_depth_exceeded_forced_conquer_or_halt" time="0.000">
+    </testcase>
+    <testcase classname="divide-and-conquer-evals" name="partition_overlap_detected_defect" time="0.000">
+    </testcase>
+    <testcase classname="divide-and-conquer-evals" name="base_case_execution_failure_defect" time="0.000">
+    </testcase>
+    <testcase classname="divide-and-conquer-evals" name="merge_conflict_unresolved_defect" time="0.000">
+    </testcase>
+    <testcase classname="divide-and-conquer-evals" name="composite_validation_failed_defect" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="eval-ops-evals" tests="16" failures="0" time="0.002">
+    <testcase classname="eval-ops-evals" name="happy_path_evals_runner_pass_at_k" time="0.000">
+    </testcase>
+    <testcase classname="eval-ops-evals" name="regression_detected_fast_fail" time="0.000">
+    </testcase>
+    <testcase classname="eval-ops-evals" name="otel_genai_span_instrumentation" time="0.000">
+    </testcase>
+    <testcase classname="eval-ops-evals" name="dag_error_heatmap_aggregation" time="0.000">
+    </testcase>
+    <testcase classname="eval-ops-evals" name="dspy_fewshot_bootstrap_compilation" time="0.000">
+    </testcase>
+    <testcase classname="eval-ops-evals" name="dspy_miprov2_bayesian_optimization" time="0.000">
+    </testcase>
+    <testcase classname="eval-ops-evals" name="quality_gate_regression_rollback" time="0.000">
+    </testcase>
+    <testcase classname="eval-ops-evals" name="invalid_suite_schema_rejection" time="0.000">
+    </testcase>
+    <testcase classname="eval-ops-evals" name="happy_path_evals_runner_pass_at_k" time="0.000">
+    </testcase>
+    <testcase classname="eval-ops-evals" name="regression_detected_fast_fail" time="0.000">
+    </testcase>
+    <testcase classname="eval-ops-evals" name="otel_genai_span_instrumentation" time="0.000">
+    </testcase>
+    <testcase classname="eval-ops-evals" name="dag_error_heatmap_aggregation" time="0.000">
+    </testcase>
+    <testcase classname="eval-ops-evals" name="dspy_fewshot_bootstrap_compilation" time="0.000">
+    </testcase>
+    <testcase classname="eval-ops-evals" name="dspy_miprov2_bayesian_optimization" time="0.000">
+    </testcase>
+    <testcase classname="eval-ops-evals" name="quality_gate_regression_rollback" time="0.000">
+    </testcase>
+    <testcase classname="eval-ops-evals" name="invalid_suite_schema_rejection" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="event-sourcing-evals" tests="16" failures="0" time="0.002">
+    <testcase classname="event-sourcing-evals" name="happy_path_event_append_and_projection" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing-evals" name="deterministic_replay_time_travel" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing-evals" name="optimistic_concurrency_conflict_rejection" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing-evals" name="event_mutation_forbidden_defect" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing-evals" name="sequence_gap_detected_defect" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing-evals" name="projection_fold_failure_defect" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing-evals" name="schema_validation_error_defect" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing-evals" name="integrity_hash_mismatch_defect" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing-evals" name="happy_path_event_append_and_projection" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing-evals" name="deterministic_replay_time_travel" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing-evals" name="optimistic_concurrency_conflict_rejection" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing-evals" name="event_mutation_forbidden_defect" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing-evals" name="sequence_gap_detected_defect" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing-evals" name="projection_fold_failure_defect" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing-evals" name="schema_validation_error_defect" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing-evals" name="integrity_hash_mismatch_defect" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="finite-state-machine-evals" tests="14" failures="0" time="0.005">
+    <testcase classname="finite-state-machine-evals" name="happy_path_full_fsm_lifecycle" time="0.001">
+    </testcase>
+    <testcase classname="finite-state-machine-evals" name="unauthorized_transition_blocked" time="0.001">
+    </testcase>
+    <testcase classname="finite-state-machine-evals" name="guard_evaluation_failure_blocks_transition" time="0.000">
+    </testcase>
+    <testcase classname="finite-state-machine-evals" name="atomic_exit_action_failure_halts" time="0.000">
+    </testcase>
+    <testcase classname="finite-state-machine-evals" name="atomic_entry_action_failure_halts" time="0.000">
+    </testcase>
+    <testcase classname="finite-state-machine-evals" name="infinite_loop_detection_bound_exceeded" time="0.000">
+    </testcase>
+    <testcase classname="finite-state-machine-evals" name="undeclared_terminal_state_rejection" time="0.000">
+    </testcase>
+    <testcase classname="finite-state-machine-evals" name="happy_path_full_fsm_lifecycle" time="0.001">
+    </testcase>
+    <testcase classname="finite-state-machine-evals" name="unauthorized_transition_blocked" time="0.000">
+    </testcase>
+    <testcase classname="finite-state-machine-evals" name="guard_evaluation_failure_blocks_transition" time="0.000">
+    </testcase>
+    <testcase classname="finite-state-machine-evals" name="atomic_exit_action_failure_halts" time="0.000">
+    </testcase>
+    <testcase classname="finite-state-machine-evals" name="atomic_entry_action_failure_halts" time="0.000">
+    </testcase>
+    <testcase classname="finite-state-machine-evals" name="infinite_loop_detection_bound_exceeded" time="0.000">
+    </testcase>
+    <testcase classname="finite-state-machine-evals" name="undeclared_terminal_state_rejection" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="fork-join-evals" tests="20" failures="0" time="0.004">
+    <testcase classname="fork-join-evals" name="happy_path_parallel_fork_join" time="0.001">
+    </testcase>
+    <testcase classname="fork-join-evals" name="barrier_timeout_straggler_cancellation" time="0.000">
+    </testcase>
+    <testcase classname="fork-join-evals" name="single_branch_boundary_condition" time="0.000">
+    </testcase>
+    <testcase classname="fork-join-evals" name="error_policy_fail_all_on_any_error" time="0.000">
+    </testcase>
+    <testcase classname="fork-join-evals" name="error_policy_quorum_threshold_success" time="0.000">
+    </testcase>
+    <testcase classname="fork-join-evals" name="error_policy_quorum_threshold_breach" time="0.000">
+    </testcase>
+    <testcase classname="fork-join-evals" name="violation_barrier_premature_release" time="0.000">
+    </testcase>
+    <testcase classname="fork-join-evals" name="violation_non_orthogonal_tasks_detected" time="0.000">
+    </testcase>
+    <testcase classname="fork-join-evals" name="violation_join_reduction_error" time="0.000">
+    </testcase>
+    <testcase classname="fork-join-evals" name="invalid_config_validation_error" time="0.000">
+    </testcase>
+    <testcase classname="fork-join-evals" name="happy_path_parallel_fork_join" time="0.001">
+    </testcase>
+    <testcase classname="fork-join-evals" name="barrier_timeout_straggler_cancellation" time="0.000">
+    </testcase>
+    <testcase classname="fork-join-evals" name="single_branch_boundary_condition" time="0.000">
+    </testcase>
+    <testcase classname="fork-join-evals" name="error_policy_fail_all_on_any_error" time="0.000">
+    </testcase>
+    <testcase classname="fork-join-evals" name="error_policy_quorum_threshold_success" time="0.000">
+    </testcase>
+    <testcase classname="fork-join-evals" name="error_policy_quorum_threshold_breach" time="0.000">
+    </testcase>
+    <testcase classname="fork-join-evals" name="violation_barrier_premature_release" time="0.000">
+    </testcase>
+    <testcase classname="fork-join-evals" name="violation_non_orthogonal_tasks_detected" time="0.000">
+    </testcase>
+    <testcase classname="fork-join-evals" name="violation_join_reduction_error" time="0.000">
+    </testcase>
+    <testcase classname="fork-join-evals" name="invalid_config_validation_error" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="idempotency-key-filter-evals" tests="12" failures="0" time="0.002">
+    <testcase classname="idempotency-key-filter-evals" name="happy_path_fresh_execution_mutation_commit" time="0.000">
+    </testcase>
+    <testcase classname="idempotency-key-filter-evals" name="duplicate_call_returns_cached_replay" time="0.000">
+    </testcase>
+    <testcase classname="idempotency-key-filter-evals" name="concurrent_operation_in_flight_rejection" time="0.000">
+    </testcase>
+    <testcase classname="idempotency-key-filter-evals" name="payload_mismatch_detection" time="0.000">
+    </testcase>
+    <testcase classname="idempotency-key-filter-evals" name="stale_lock_force_released_and_recovered" time="0.000">
+    </testcase>
+    <testcase classname="idempotency-key-filter-evals" name="mutation_failure_marking" time="0.000">
+    </testcase>
+    <testcase classname="idempotency-key-filter-evals" name="happy_path_fresh_execution_mutation_commit" time="0.000">
+    </testcase>
+    <testcase classname="idempotency-key-filter-evals" name="duplicate_call_returns_cached_replay" time="0.000">
+    </testcase>
+    <testcase classname="idempotency-key-filter-evals" name="concurrent_operation_in_flight_rejection" time="0.000">
+    </testcase>
+    <testcase classname="idempotency-key-filter-evals" name="payload_mismatch_detection" time="0.000">
+    </testcase>
+    <testcase classname="idempotency-key-filter-evals" name="stale_lock_force_released_and_recovered" time="0.000">
+    </testcase>
+    <testcase classname="idempotency-key-filter-evals" name="mutation_failure_marking" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="lru-context-pruner-evals" tests="10" failures="0" time="0.002">
+    <testcase classname="lru-context-pruner-evals" name="happy_path_threshold_triggered_eviction" time="0.000">
+    </testcase>
+    <testcase classname="lru-context-pruner-evals" name="dependency_preservation_skips_prerequisite" time="0.000">
+    </testcase>
+    <testcase classname="lru-context-pruner-evals" name="pinned_block_immunity" time="0.000">
+    </testcase>
+    <testcase classname="lru-context-pruner-evals" name="context_under_threshold_stable" time="0.000">
+    </testcase>
+    <testcase classname="lru-context-pruner-evals" name="insufficient_headroom_defect_halt" time="0.000">
+    </testcase>
+    <testcase classname="lru-context-pruner-evals" name="happy_path_threshold_triggered_eviction" time="0.000">
+    </testcase>
+    <testcase classname="lru-context-pruner-evals" name="dependency_preservation_skips_prerequisite" time="0.000">
+    </testcase>
+    <testcase classname="lru-context-pruner-evals" name="pinned_block_immunity" time="0.000">
+    </testcase>
+    <testcase classname="lru-context-pruner-evals" name="context_under_threshold_stable" time="0.000">
+    </testcase>
+    <testcase classname="lru-context-pruner-evals" name="insufficient_headroom_defect_halt" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="pipes-and-filters-evals" tests="14" failures="0" time="0.005">
+    <testcase classname="pipes-and-filters-evals" name="happy_path_full_pipeline_transformation" time="0.001">
+    </testcase>
+    <testcase classname="pipes-and-filters-evals" name="pipe_schema_mismatch_halts_pipeline" time="0.000">
+    </testcase>
+    <testcase classname="pipes-and-filters-evals" name="incompatible_pipeline_topology" time="0.000">
+    </testcase>
+    <testcase classname="pipes-and-filters-evals" name="initial_input_rejected" time="0.000">
+    </testcase>
+    <testcase classname="pipes-and-filters-evals" name="filter_execution_failed" time="0.000">
+    </testcase>
+    <testcase classname="pipes-and-filters-evals" name="filter_timeout_exceeded" time="0.000">
+    </testcase>
+    <testcase classname="pipes-and-filters-evals" name="empty_pipeline_error" time="0.000">
+    </testcase>
+    <testcase classname="pipes-and-filters-evals" name="happy_path_full_pipeline_transformation" time="0.001">
+    </testcase>
+    <testcase classname="pipes-and-filters-evals" name="pipe_schema_mismatch_halts_pipeline" time="0.000">
+    </testcase>
+    <testcase classname="pipes-and-filters-evals" name="incompatible_pipeline_topology" time="0.000">
+    </testcase>
+    <testcase classname="pipes-and-filters-evals" name="initial_input_rejected" time="0.000">
+    </testcase>
+    <testcase classname="pipes-and-filters-evals" name="filter_execution_failed" time="0.000">
+    </testcase>
+    <testcase classname="pipes-and-filters-evals" name="filter_timeout_exceeded" time="0.000">
+    </testcase>
+    <testcase classname="pipes-and-filters-evals" name="empty_pipeline_error" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="raft-quorum-consensus-evals" tests="12" failures="0" time="0.003">
+    <testcase classname="raft-quorum-consensus-evals" name="happy_path_strict_majority_quorum_commit" time="0.001">
+    </testcase>
+    <testcase classname="raft-quorum-consensus-evals" name="majority_quorum_not_reached_rejection" time="0.000">
+    </testcase>
+    <testcase classname="raft-quorum-consensus-evals" name="stale_term_ballot_dropped" time="0.000">
+    </testcase>
+    <testcase classname="raft-quorum-consensus-evals" name="even_cluster_membership_detected_rejection" time="0.000">
+    </testcase>
+    <testcase classname="raft-quorum-consensus-evals" name="unregistered_voter_rejected" time="0.000">
+    </testcase>
+    <testcase classname="raft-quorum-consensus-evals" name="voting_timeout_expired_abstain_synthesis" time="0.000">
+    </testcase>
+    <testcase classname="raft-quorum-consensus-evals" name="happy_path_strict_majority_quorum_commit" time="0.000">
+    </testcase>
+    <testcase classname="raft-quorum-consensus-evals" name="majority_quorum_not_reached_rejection" time="0.000">
+    </testcase>
+    <testcase classname="raft-quorum-consensus-evals" name="stale_term_ballot_dropped" time="0.000">
+    </testcase>
+    <testcase classname="raft-quorum-consensus-evals" name="even_cluster_membership_detected_rejection" time="0.000">
+    </testcase>
+    <testcase classname="raft-quorum-consensus-evals" name="unregistered_voter_rejected" time="0.000">
+    </testcase>
+    <testcase classname="raft-quorum-consensus-evals" name="voting_timeout_expired_abstain_synthesis" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="rate-limiter-throttler-evals" tests="14" failures="0" time="0.002">
+    <testcase classname="rate-limiter-throttler-evals" name="happy_path_immediate_grant" time="0.000">
+    </testcase>
+    <testcase classname="rate-limiter-throttler-evals" name="burst_deficit_throttled_wait" time="0.000">
+    </testcase>
+    <testcase classname="rate-limiter-throttler-evals" name="trajectory_budget_exhaustion_halt" time="0.000">
+    </testcase>
+    <testcase classname="rate-limiter-throttler-evals" name="rpm_quota_throttled_wait" time="0.000">
+    </testcase>
+    <testcase classname="rate-limiter-throttler-evals" name="backoff_timeout_exceeded_rejection" time="0.000">
+    </testcase>
+    <testcase classname="rate-limiter-throttler-evals" name="negative_token_request_error" time="0.000">
+    </testcase>
+    <testcase classname="rate-limiter-throttler-evals" name="post_execution_usage_reconciliation" time="0.000">
+    </testcase>
+    <testcase classname="rate-limiter-throttler-evals" name="happy_path_immediate_grant" time="0.000">
+    </testcase>
+    <testcase classname="rate-limiter-throttler-evals" name="burst_deficit_throttled_wait" time="0.000">
+    </testcase>
+    <testcase classname="rate-limiter-throttler-evals" name="trajectory_budget_exhaustion_halt" time="0.000">
+    </testcase>
+    <testcase classname="rate-limiter-throttler-evals" name="rpm_quota_throttled_wait" time="0.000">
+    </testcase>
+    <testcase classname="rate-limiter-throttler-evals" name="backoff_timeout_exceeded_rejection" time="0.000">
+    </testcase>
+    <testcase classname="rate-limiter-throttler-evals" name="negative_token_request_error" time="0.000">
+    </testcase>
+    <testcase classname="rate-limiter-throttler-evals" name="post_execution_usage_reconciliation" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="saga-transaction-manager-evals" tests="10" failures="0" time="0.005">
+    <testcase classname="saga-transaction-manager-evals" name="happy_path_full_saga_commit" time="0.001">
+    </testcase>
+    <testcase classname="saga-transaction-manager-evals" name="mid_saga_failure_lifo_rollback" time="0.001">
+    </testcase>
+    <testcase classname="saga-transaction-manager-evals" name="step_one_immediate_failure_zero_rollback" time="0.000">
+    </testcase>
+    <testcase classname="saga-transaction-manager-evals" name="preflight_missing_compensating_action" time="0.000">
+    </testcase>
+    <testcase classname="saga-transaction-manager-evals" name="compensation_action_failed_emergency_halt" time="0.001">
+    </testcase>
+    <testcase classname="saga-transaction-manager-evals" name="happy_path_full_saga_commit" time="0.001">
+    </testcase>
+    <testcase classname="saga-transaction-manager-evals" name="mid_saga_failure_lifo_rollback" time="0.001">
+    </testcase>
+    <testcase classname="saga-transaction-manager-evals" name="step_one_immediate_failure_zero_rollback" time="0.000">
+    </testcase>
+    <testcase classname="saga-transaction-manager-evals" name="preflight_missing_compensating_action" time="0.000">
+    </testcase>
+    <testcase classname="saga-transaction-manager-evals" name="compensation_action_failed_emergency_halt" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="serial-item-processor-evals" tests="20" failures="0" time="0.004">
+    <testcase classname="serial-item-processor-evals" name="happy_path_multi_item_serial" time="0.001">
+    </testcase>
+    <testcase classname="serial-item-processor-evals" name="single_item_boundary_condition" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor-evals" name="empty_input_array_boundary" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor-evals" name="item_validation_failure_recovery" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor-evals" name="item_processing_failure_recovery" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor-evals" name="item_verification_failure_recovery" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor-evals" name="abort_on_first_error_enforcement" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor-evals" name="violation_lookahead_detected" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor-evals" name="violation_batch_pollution_detected" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor-evals" name="invalid_config_schema_validation" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor-evals" name="happy_path_multi_item_serial" time="0.001">
+    </testcase>
+    <testcase classname="serial-item-processor-evals" name="single_item_boundary_condition" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor-evals" name="empty_input_array_boundary" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor-evals" name="item_validation_failure_recovery" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor-evals" name="item_processing_failure_recovery" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor-evals" name="item_verification_failure_recovery" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor-evals" name="abort_on_first_error_enforcement" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor-evals" name="violation_lookahead_detected" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor-evals" name="violation_batch_pollution_detected" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor-evals" name="invalid_config_schema_validation" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="supervisor-tree-evals" tests="10" failures="0" time="0.004">
+    <testcase classname="supervisor-tree-evals" name="happy_path_one_for_one_worker_recovery" time="0.000">
+    </testcase>
+    <testcase classname="supervisor-tree-evals" name="one_for_all_cascade_recovery" time="0.000">
+    </testcase>
+    <testcase classname="supervisor-tree-evals" name="rest_for_one_topological_recovery" time="0.000">
+    </testcase>
+    <testcase classname="supervisor-tree-evals" name="restart_intensity_exceeded_supervisor_crash" time="0.000">
+    </testcase>
+    <testcase classname="supervisor-tree-evals" name="zero_zombie_process_reaping_enforcement" time="0.000">
+    </testcase>
+    <testcase classname="supervisor-tree-evals" name="happy_path_one_for_one_worker_recovery" time="0.000">
+    </testcase>
+    <testcase classname="supervisor-tree-evals" name="one_for_all_cascade_recovery" time="0.001">
+    </testcase>
+    <testcase classname="supervisor-tree-evals" name="rest_for_one_topological_recovery" time="0.001">
+    </testcase>
+    <testcase classname="supervisor-tree-evals" name="restart_intensity_exceeded_supervisor_crash" time="0.000">
+    </testcase>
+    <testcase classname="supervisor-tree-evals" name="zero_zombie_process_reaping_enforcement" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="two-phase-commit-evals" tests="12" failures="0" time="0.006">
+    <testcase classname="two-phase-commit-evals" name="happy_path_unanimous_consensus_commit" time="0.001">
+    </testcase>
+    <testcase classname="two-phase-commit-evals" name="single_validator_rejection_triggers_abort" time="0.000">
+    </testcase>
+    <testcase classname="two-phase-commit-evals" name="validator_timeout_triggers_abort" time="0.000">
+    </testcase>
+    <testcase classname="two-phase-commit-evals" name="staging_isolation_verification_before_commit" time="0.000">
+    </testcase>
+    <testcase classname="two-phase-commit-evals" name="atomic_write_failure_recovery_and_cleanup" time="0.000">
+    </testcase>
+    <testcase classname="two-phase-commit-evals" name="empty_validator_registry_precondition_rejection" time="0.000">
+    </testcase>
+    <testcase classname="two-phase-commit-evals" name="happy_path_unanimous_consensus_commit" time="0.002">
+    </testcase>
+    <testcase classname="two-phase-commit-evals" name="single_validator_rejection_triggers_abort" time="0.001">
+    </testcase>
+    <testcase classname="two-phase-commit-evals" name="validator_timeout_triggers_abort" time="0.000">
+    </testcase>
+    <testcase classname="two-phase-commit-evals" name="staging_isolation_verification_before_commit" time="0.000">
+    </testcase>
+    <testcase classname="two-phase-commit-evals" name="atomic_write_failure_recovery_and_cleanup" time="0.000">
+    </testcase>
+    <testcase classname="two-phase-commit-evals" name="empty_validator_registry_precondition_rejection" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="actor-model" tests="7" failures="0" time="0.000">
+    <testcase classname="actor-model" name="EVAL-AM-001" time="0.000">
+    </testcase>
+    <testcase classname="actor-model" name="EVAL-AM-002" time="0.000">
+    </testcase>
+    <testcase classname="actor-model" name="EVAL-AM-003" time="0.000">
+    </testcase>
+    <testcase classname="actor-model" name="EVAL-AM-004" time="0.000">
+    </testcase>
+    <testcase classname="actor-model" name="EVAL-AM-005" time="0.000">
+    </testcase>
+    <testcase classname="actor-model" name="EVAL-AM-006" time="0.000">
+    </testcase>
+    <testcase classname="actor-model" name="EVAL-AM-007" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="circuit-breaker" tests="8" failures="0" time="0.000">
+    <testcase classname="circuit-breaker" name="EVAL-CB-001" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker" name="EVAL-CB-002" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker" name="EVAL-CB-003" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker" name="EVAL-CB-004" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker" name="EVAL-CB-005" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker" name="EVAL-CB-006" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker" name="EVAL-CB-007" time="0.000">
+    </testcase>
+    <testcase classname="circuit-breaker" name="EVAL-CB-008" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="copy-on-write" tests="6" failures="0" time="0.000">
+    <testcase classname="copy-on-write" name="EVAL-COW-001" time="0.000">
+    </testcase>
+    <testcase classname="copy-on-write" name="EVAL-COW-002" time="0.000">
+    </testcase>
+    <testcase classname="copy-on-write" name="EVAL-COW-003" time="0.000">
+    </testcase>
+    <testcase classname="copy-on-write" name="EVAL-COW-004" time="0.000">
+    </testcase>
+    <testcase classname="copy-on-write" name="EVAL-COW-005" time="0.000">
+    </testcase>
+    <testcase classname="copy-on-write" name="EVAL-COW-006" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="dead-letter-queue" tests="6" failures="0" time="0.000">
+    <testcase classname="dead-letter-queue" name="EVAL-DLQ-001" time="0.000">
+    </testcase>
+    <testcase classname="dead-letter-queue" name="EVAL-DLQ-002" time="0.000">
+    </testcase>
+    <testcase classname="dead-letter-queue" name="EVAL-DLQ-003" time="0.000">
+    </testcase>
+    <testcase classname="dead-letter-queue" name="EVAL-DLQ-004" time="0.000">
+    </testcase>
+    <testcase classname="dead-letter-queue" name="EVAL-DLQ-005" time="0.000">
+    </testcase>
+    <testcase classname="dead-letter-queue" name="EVAL-DLQ-006" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="design-by-contract" tests="6" failures="0" time="0.000">
+    <testcase classname="design-by-contract" name="EVAL-DBC-001" time="0.000">
+    </testcase>
+    <testcase classname="design-by-contract" name="EVAL-DBC-002" time="0.000">
+    </testcase>
+    <testcase classname="design-by-contract" name="EVAL-DBC-003" time="0.000">
+    </testcase>
+    <testcase classname="design-by-contract" name="EVAL-DBC-004" time="0.000">
+    </testcase>
+    <testcase classname="design-by-contract" name="EVAL-DBC-005" time="0.000">
+    </testcase>
+    <testcase classname="design-by-contract" name="EVAL-DBC-006" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="divide-and-conquer" tests="7" failures="0" time="0.000">
+    <testcase classname="divide-and-conquer" name="EVAL-DC-001" time="0.000">
+    </testcase>
+    <testcase classname="divide-and-conquer" name="EVAL-DC-002" time="0.000">
+    </testcase>
+    <testcase classname="divide-and-conquer" name="EVAL-DC-003" time="0.000">
+    </testcase>
+    <testcase classname="divide-and-conquer" name="EVAL-DC-004" time="0.000">
+    </testcase>
+    <testcase classname="divide-and-conquer" name="EVAL-DC-005" time="0.000">
+    </testcase>
+    <testcase classname="divide-and-conquer" name="EVAL-DC-006" time="0.000">
+    </testcase>
+    <testcase classname="divide-and-conquer" name="EVAL-DC-007" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="event-sourcing" tests="8" failures="0" time="0.000">
+    <testcase classname="event-sourcing" name="EVAL-ES-001" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing" name="EVAL-ES-002" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing" name="EVAL-ES-003" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing" name="EVAL-ES-004" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing" name="EVAL-ES-005" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing" name="EVAL-ES-006" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing" name="EVAL-ES-007" time="0.000">
+    </testcase>
+    <testcase classname="event-sourcing" name="EVAL-ES-008" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="finite-state-machine" tests="7" failures="0" time="0.000">
+    <testcase classname="finite-state-machine" name="EVAL-FSM-001" time="0.000">
+    </testcase>
+    <testcase classname="finite-state-machine" name="EVAL-FSM-002" time="0.000">
+    </testcase>
+    <testcase classname="finite-state-machine" name="EVAL-FSM-003" time="0.000">
+    </testcase>
+    <testcase classname="finite-state-machine" name="EVAL-FSM-004" time="0.000">
+    </testcase>
+    <testcase classname="finite-state-machine" name="EVAL-FSM-005" time="0.000">
+    </testcase>
+    <testcase classname="finite-state-machine" name="EVAL-FSM-006" time="0.000">
+    </testcase>
+    <testcase classname="finite-state-machine" name="EVAL-FSM-007" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="fork-join" tests="10" failures="0" time="0.000">
+    <testcase classname="fork-join" name="EVAL-FJ-001" time="0.000">
+    </testcase>
+    <testcase classname="fork-join" name="EVAL-FJ-002" time="0.000">
+    </testcase>
+    <testcase classname="fork-join" name="EVAL-FJ-003" time="0.000">
+    </testcase>
+    <testcase classname="fork-join" name="EVAL-FJ-004" time="0.000">
+    </testcase>
+    <testcase classname="fork-join" name="EVAL-FJ-005" time="0.000">
+    </testcase>
+    <testcase classname="fork-join" name="EVAL-FJ-006" time="0.000">
+    </testcase>
+    <testcase classname="fork-join" name="EVAL-FJ-007" time="0.000">
+    </testcase>
+    <testcase classname="fork-join" name="EVAL-FJ-008" time="0.000">
+    </testcase>
+    <testcase classname="fork-join" name="EVAL-FJ-009" time="0.000">
+    </testcase>
+    <testcase classname="fork-join" name="EVAL-FJ-010" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="idempotency-key-filter" tests="6" failures="0" time="0.000">
+    <testcase classname="idempotency-key-filter" name="EVAL-IKF-001" time="0.000">
+    </testcase>
+    <testcase classname="idempotency-key-filter" name="EVAL-IKF-002" time="0.000">
+    </testcase>
+    <testcase classname="idempotency-key-filter" name="EVAL-IKF-003" time="0.000">
+    </testcase>
+    <testcase classname="idempotency-key-filter" name="EVAL-IKF-004" time="0.000">
+    </testcase>
+    <testcase classname="idempotency-key-filter" name="EVAL-IKF-005" time="0.000">
+    </testcase>
+    <testcase classname="idempotency-key-filter" name="EVAL-IKF-006" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="lru-context-pruner" tests="5" failures="0" time="0.000">
+    <testcase classname="lru-context-pruner" name="EVAL-LCP-001" time="0.000">
+    </testcase>
+    <testcase classname="lru-context-pruner" name="EVAL-LCP-002" time="0.000">
+    </testcase>
+    <testcase classname="lru-context-pruner" name="EVAL-LCP-003" time="0.000">
+    </testcase>
+    <testcase classname="lru-context-pruner" name="EVAL-LCP-004" time="0.000">
+    </testcase>
+    <testcase classname="lru-context-pruner" name="EVAL-LCP-005" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="pipes-and-filters" tests="7" failures="0" time="0.000">
+    <testcase classname="pipes-and-filters" name="EVAL-PF-001" time="0.000">
+    </testcase>
+    <testcase classname="pipes-and-filters" name="EVAL-PF-002" time="0.000">
+    </testcase>
+    <testcase classname="pipes-and-filters" name="EVAL-PF-003" time="0.000">
+    </testcase>
+    <testcase classname="pipes-and-filters" name="EVAL-PF-004" time="0.000">
+    </testcase>
+    <testcase classname="pipes-and-filters" name="EVAL-PF-005" time="0.000">
+    </testcase>
+    <testcase classname="pipes-and-filters" name="EVAL-PF-006" time="0.000">
+    </testcase>
+    <testcase classname="pipes-and-filters" name="EVAL-PF-007" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="raft-quorum-consensus" tests="6" failures="0" time="0.000">
+    <testcase classname="raft-quorum-consensus" name="EVAL-RQC-001" time="0.000">
+    </testcase>
+    <testcase classname="raft-quorum-consensus" name="EVAL-RQC-002" time="0.000">
+    </testcase>
+    <testcase classname="raft-quorum-consensus" name="EVAL-RQC-003" time="0.000">
+    </testcase>
+    <testcase classname="raft-quorum-consensus" name="EVAL-RQC-004" time="0.000">
+    </testcase>
+    <testcase classname="raft-quorum-consensus" name="EVAL-RQC-005" time="0.000">
+    </testcase>
+    <testcase classname="raft-quorum-consensus" name="EVAL-RQC-006" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="rate-limiter-throttler" tests="7" failures="0" time="0.000">
+    <testcase classname="rate-limiter-throttler" name="EVAL-RLT-001" time="0.000">
+    </testcase>
+    <testcase classname="rate-limiter-throttler" name="EVAL-RLT-002" time="0.000">
+    </testcase>
+    <testcase classname="rate-limiter-throttler" name="EVAL-RLT-003" time="0.000">
+    </testcase>
+    <testcase classname="rate-limiter-throttler" name="EVAL-RLT-004" time="0.000">
+    </testcase>
+    <testcase classname="rate-limiter-throttler" name="EVAL-RLT-005" time="0.000">
+    </testcase>
+    <testcase classname="rate-limiter-throttler" name="EVAL-RLT-006" time="0.000">
+    </testcase>
+    <testcase classname="rate-limiter-throttler" name="EVAL-RLT-007" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="saga-transaction-manager" tests="5" failures="0" time="0.000">
+    <testcase classname="saga-transaction-manager" name="EVAL-STM-001" time="0.000">
+    </testcase>
+    <testcase classname="saga-transaction-manager" name="EVAL-STM-002" time="0.000">
+    </testcase>
+    <testcase classname="saga-transaction-manager" name="EVAL-STM-003" time="0.000">
+    </testcase>
+    <testcase classname="saga-transaction-manager" name="EVAL-STM-004" time="0.000">
+    </testcase>
+    <testcase classname="saga-transaction-manager" name="EVAL-STM-005" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="serial-item-processor" tests="10" failures="0" time="0.001">
+    <testcase classname="serial-item-processor" name="EVAL-SIP-001" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor" name="EVAL-SIP-002" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor" name="EVAL-SIP-003" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor" name="EVAL-SIP-004" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor" name="EVAL-SIP-005" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor" name="EVAL-SIP-006" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor" name="EVAL-SIP-007" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor" name="EVAL-SIP-008" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor" name="EVAL-SIP-009" time="0.000">
+    </testcase>
+    <testcase classname="serial-item-processor" name="EVAL-SIP-010" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="supervisor-tree" tests="5" failures="0" time="0.000">
+    <testcase classname="supervisor-tree" name="EVAL-ST-001" time="0.000">
+    </testcase>
+    <testcase classname="supervisor-tree" name="EVAL-ST-002" time="0.000">
+    </testcase>
+    <testcase classname="supervisor-tree" name="EVAL-ST-003" time="0.000">
+    </testcase>
+    <testcase classname="supervisor-tree" name="EVAL-ST-004" time="0.000">
+    </testcase>
+    <testcase classname="supervisor-tree" name="EVAL-ST-005" time="0.000">
+    </testcase>
+  </testsuite>
+  <testsuite name="two-phase-commit" tests="6" failures="0" time="0.000">
+    <testcase classname="two-phase-commit" name="EVAL-2PC-001" time="0.000">
+    </testcase>
+    <testcase classname="two-phase-commit" name="EVAL-2PC-002" time="0.000">
+    </testcase>
+    <testcase classname="two-phase-commit" name="EVAL-2PC-003" time="0.000">
+    </testcase>
+    <testcase classname="two-phase-commit" name="EVAL-2PC-004" time="0.000">
+    </testcase>
+    <testcase classname="two-phase-commit" name="EVAL-2PC-005" time="0.000">
+    </testcase>
+    <testcase classname="two-phase-commit" name="EVAL-2PC-006" time="0.000">
+    </testcase>
+  </testsuite>
+</testsuites>
